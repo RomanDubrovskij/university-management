@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Schedule</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <link rel="icon" th:href="@{/images/java.ico}">
+  <link rel="stylesheet" th:href="@{/webjars/air-datepicker/3.5.3/air-datepicker.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+  <div class="card">
+    <h2 class="card-title">Edit Schedule</h2>
+    <form th:method="${'PATCH'}" th:action="@{/schedules/{id}(id=${scheduleEditDto.id()})}" th:object="${scheduleEditDto}">
+      <div class="form-group">
+        <label class="form-label" for="date">Date</label>
+        <input class="form-input" id="date" type="text" th:field="*{date}" required>
+        <div class="error-box mt-3" th:if="${#fields.hasErrors('date')}"
+             th:errors="*{date}"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="groupId">Group id</label>
+        <input class="form-input" id="groupId" type="number" th:field="*{groupId}" required>
+        <div class="error-box mt-3" th:if="${#fields.hasErrors('groupId')}"
+             th:errors="*{groupId}"></div>
+      </div>
+      <button type="submit" class="btn-primary">Submit</button>
+      <div class="form-footer mt-3">
+        <a class="btn-outline" th:href="@{/schedules/{id}(id=${scheduleEditDto.id()})}">← Back to Schedule details</a>
+      </div>
+    </form>
+  </div>
+</main>
+<script th:src="@{/webjars/air-datepicker/3.5.3/air-datepicker.js}"></script>
+<script th:src="@{/js/scheduleDateTimePicker.js}"></script>
+</body>
+</html>

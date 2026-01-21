@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<nav th:fragment="pagination-container(paginationContainer)">
+    <ul class="pagination">
+        <li>
+            <a th:if="${!paginationContainer.isFirstPage()}" class="pagination-link" th:href="${paginationContainer.getFirstPageUrl()}">&laquo;</a>
+            <span th:if="${paginationContainer.isFirstPage()}" class="pagination-link disabled">&laquo;</span>
+        </li>
+        <li>
+            <a th:if="${!paginationContainer.isFirstPage()}" class="pagination-link" th:href="${paginationContainer.getPreviousPageUrl()}">&lsaquo;</a>
+            <span th:if="${paginationContainer.isFirstPage()}" class="pagination-link disabled">&lsaquo;</span>
+        </li>
+
+        <li th:each="pageNumber : ${paginationContainer.getPageNumbers()}">
+            <a th:href="${paginationContainer.getCurrentPageUrl(pageNumber)}"
+               th:text="${pageNumber}"
+               class="pagination-link"
+               th:classappend="${paginationContainer.isCurrentPage(pageNumber)} ? 'active'"></a>
+        </li>
+
+        <li>
+            <a th:if="${!paginationContainer.isLastPage()}" class="pagination-link" th:href="${paginationContainer.getNextPageUrl()}">&rsaquo;</a>
+            <span th:if="${paginationContainer.isLastPage()}" class="pagination-link disabled">&rsaquo;</span>
+        </li>
+        <li>
+            <a th:if="${!paginationContainer.isLastPage()}" class="pagination-link" th:href="${paginationContainer.getLastPageUrl()}">&raquo;</a>
+            <span th:if="${paginationContainer.isLastPage()}" class="pagination-link disabled">&raquo;</span>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Registration</h2>
+        <form th:method="POST" th:action="@{/auth/registration}" th:object="${personCreateDto}">
+            <div class="form-group">
+                <label class="form-label" for="firstName">First name</label>
+                <input class="form-input" id="firstName" type="text" th:field="*{firstName}" placeholder="First name" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input class="form-input" id="lastName" type="text" th:field="*{lastName}" placeholder="Last name" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="age">Age</label>
+                <input class="form-input" id="age" type="text" th:field="*{age}" placeholder="Age" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input class="form-input" id="username" type="text" th:field="*{username}" placeholder="Username" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-input" id="password" type="password" th:field="*{password}" placeholder="Password" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm Password</label>
+                <input class="form-input" id="confirmPassword" type="password" th:field="*{confirmPassword}" placeholder="Confirm password" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-input" id="email" type="email" th:field="*{email}" placeholder="Email" required>
+                <div class="error-box mt-`3" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+
+            <button type="submit" class="btn-primary">Sign up</button>
+
+            <div class="form-footer mt-3">
+                Already have an account?
+                <a class="link-primary" th:href="@{/auth/login}">Sign in</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

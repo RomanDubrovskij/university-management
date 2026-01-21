@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule Item Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Schedule Item Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${scheduleItem.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Order</span>
+                <span class="info-value" th:text="${scheduleItem.getOrderItem()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Audience</span>
+                <span class="info-value" th:text="${scheduleItem.getAudience()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Activity type</span>
+                <span class="info-value" th:text="${scheduleItem.getActivityType()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Start</span>
+                <span class="info-value" th:text="${scheduleItem.getStart()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Finish</span>
+                <span class="info-value" th:text="${scheduleItem.getFinish()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Teacher username</span>
+                <span class="info-value" th:text="${scheduleItem.getTeacher().getPerson().getUsername()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Discipline name</span>
+                <span class="info-value" th:text="${scheduleItem.getDiscipline().getName()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/schedules/{id}(id=${scheduleItem.getSchedule().getId()})}">
+                Show Schedule
+            </a>
+            <a class="btn-primary text-center" th:href="@{/teachers/{id}(id=${scheduleItem.getTeacher().getId()})}">
+                Show Teacher
+            </a>
+            <a class="btn-primary text-center" th:href="@{/disciplines/{id}(id=${scheduleItem.getDiscipline().getId()})}">
+                Show Discipline
+            </a>
+            <a sec:authorize="hasAnyAuthority('ADMIN', 'STUFF')" class="btn-primary text-center"
+               th:href="@{/scheduleItems/{id}/edit(id=${scheduleItem.getId()})}">Edit Schedule Item</a>
+
+            <form sec:authorize="hasAnyAuthority('ADMIN', 'STUFF')" th:method="delete"
+                  th:action="@{/scheduleItems/{id}(id=${scheduleItem.getId()})}">
+                <button type="submit" class="btn-danger">Delete Schedule Item</button>
+            </form>
+            <a class="btn-outline" th:href="@{/schedules/{scheduleId}/scheduleItems(scheduleId=${scheduleItem.getSchedule().getId()})}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

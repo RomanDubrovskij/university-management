@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Schedule Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${schedule.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Date</span>
+                <span class="info-value" th:text="${schedule.getDate()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Group name</span>
+                <span class="info-value" th:text="${schedule.getGroup().getFullName()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/groups/{id}(id=${schedule.getGroup().getId()})}">
+                Show Group
+            </a>
+            <a class="btn-primary text-center" th:href="@{/schedules/{id}/scheduleItems(id=${schedule.getId()})}">
+                Show Schedule Items
+            </a>
+            <a sec:authorize="hasAnyAuthority('ADMIN', 'STUFF')" class="btn-primary text-center"
+               th:href="@{/schedules/{id}/edit(id=${schedule.getId()})}">Edit Schedule</a>
+
+            <form sec:authorize="hasAnyAuthority('ADMIN', 'STUFF')" th:method="delete"
+                  th:action="@{/schedules/{id}(id=${schedule.getId()})}">
+                <button type="submit" class="btn-danger">Delete Schedule</button>
+            </form>
+            <a class="btn-outline" th:href="@{/schedules}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

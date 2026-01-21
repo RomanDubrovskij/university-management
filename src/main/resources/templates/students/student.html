@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Student Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${student.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value" th:text="${student.getPerson().getUsername()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/people/{id}(id=${student.getPerson().getId()})}">
+                Show Person
+            </a>
+            <a class="btn-primary text-center" th:href="@{/students/{id}/groups(id=${student.getId()})}">
+                Show Groups
+            </a>
+            <form sec:authorize="hasAuthority('ADMIN')" th:method="delete"
+                  th:action="@{/students/{id}(id=${student.getId()})}">
+                <button type="submit" class="btn-danger">Delete Student</button>
+            </form>
+            <a class="btn-outline" th:href="@{/students}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

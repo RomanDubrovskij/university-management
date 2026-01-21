@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sort</title>
+</head>
+<body>
+<input th:fragment="sortInput(paginationContainer)" type="hidden" name="sort" th:if="${paginationContainer.getPage().getSort().isSorted()}"
+       th:with="order=${paginationContainer.getPage().getSort().iterator().next()}"
+       th:value="${order.getProperty() + ',' + order.getDirection()}">
+</body>
+</html>

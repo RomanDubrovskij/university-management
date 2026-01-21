@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Group</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Create New Group</h2>
+        <form th:method="POST" th:action="@{/groups}" th:object="${groupCreateDto}">
+            <div class="form-group">
+                <label class="form-label" for="name">Name</label>
+                <input class="form-input" id="name" type="text" th:field="*{name}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('name')}"
+                     th:errors="*{name}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="number">Number</label>
+                <input class="form-input" id="number" type="number" th:field="*{number}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('number')}"
+                     th:errors="*{number}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="groupType">Group type</label>
+                <select class="form-input" id="groupType" th:field="*{groupType}">
+                    <option th:each="groupType : ${T(com.foxminded.foxstudent108237.university_cms.domain.models.GroupType).values()}"
+                            th:value="${groupType}"
+                            th:text="${groupType}"/>
+                </select>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('groupType')}" th:errors="*{groupType}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="courseId">Course id</label>
+                <input class="form-input" id="courseId" type="number" th:field="*{courseId}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('courseId')}"
+                     th:errors="*{courseId}"></div>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+            <div class="form-footer mt-3">
+                <a class="btn-outline" th:href="@{/groups}">← Back to list</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List Footer</title>
+</head>
+<body>
+<footer class="list-footer" th:fragment="listFooter(paginationContainer, size)">
+  <div class="pagination-info">
+    Displaying <span th:text="${size}"></span> elements
+    (Page <span th:text="${paginationContainer.getPage().getNumber() + 1}"></span> of
+    <span th:text="${paginationContainer.getPage().getTotalPages()}"></span>)
+  </div>
+  <div th:replace="~{fragments/paginationContainer :: pagination-container(paginationContainer=${paginationContainer})}"></div>
+  <div class="page-size-selector">
+    <label for="entityForPage">Show:</label>
+    <select id="entityForPage" name="size" form="filterForm" onchange="submitFilterForm()">
+      <option th:each="sz : ${paginationContainer.getPageSizes()}"
+              th:value="${sz}" th:text="${sz}"
+              th:selected="${sz == paginationContainer.getPage().getSize()}"></option>
+    </select>
+  </div>
+</footer>
+</body>
+</html>

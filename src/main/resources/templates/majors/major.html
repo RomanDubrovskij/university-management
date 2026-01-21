@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Major Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Major Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${major.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Year of study</span>
+                <span class="info-value" th:text="${major.getName()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/majors/{id}/courses(id=${major.getId()})}">
+                Show Courses
+            </a>
+            <a sec:authorize="hasAuthority('ADMIN')" class="btn-primary text-center"
+               th:href="@{/majors/{id}/edit(id=${major.getId()})}">Edit Major</a>
+
+            <form sec:authorize="hasAuthority('ADMIN')" th:method="delete"
+                  th:action="@{/majors/{id}(id=${major.getId()})}">
+                <button type="submit" class="btn-danger">Delete Major</button>
+            </form>
+            <a class="btn-outline" th:href="@{/majors}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

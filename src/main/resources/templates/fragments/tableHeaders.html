@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<th th:fragment="sortable(field, label, paginationContainer)" scope="col">
+    <a th:href="${paginationContainer.getSortHeaderUrl(field)}">
+        <span th:text="${label}">Label</span>
+        <span th:with="dir=${paginationContainer.getSortDirection(field)}">
+            <small th:if="${dir == 'ASC'}">▲</small>
+            <small th:if="${dir == 'DESC'}">▼</small>
+            <small th:if="${dir == null}">↕</small>
+        </span>
+    </a>
+</th>
+</body>
+</html>

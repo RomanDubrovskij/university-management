@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Membership Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Membership Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${membership.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Membership role</span>
+                <span class="info-value" th:text="${membership.getMembershipRole()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Enrollment Date</span>
+                <span class="info-value" th:text="${membership.getEnrollmentDate()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Student username</span>
+                <span class="info-value" th:text="${membership.getStudent().getPerson().getUsername()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Group name</span>
+                <span class="info-value" th:text="${membership.getGroup().getFullName()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/groups/{id}(id=${membership.getGroup().getId()})}">
+                Show Group
+            </a>
+            <a class="btn-primary text-center" th:href="@{/students/{id}(id=${membership.getStudent().getId()})}">
+                Show Student
+            </a>
+            <a sec:authorize="hasAuthority('ADMIN')" class="btn-primary text-center"
+               th:href="@{/memberships/{id}/edit(id=${membership.getId()})}">Edit Membership</a>
+
+            <form sec:authorize="hasAuthority('ADMIN')" th:method="delete"
+                  th:action="@{/memberships/{id}(id=${membership.getId()})}">
+                <button type="submit" class="btn-danger">Delete Membership</button>
+            </form>
+            <a class="btn-outline" th:href="@{/groups/{groupId}/students(groupId=${membership.getGroup().getId()})}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

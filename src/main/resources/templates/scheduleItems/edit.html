@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Schedule Item</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+    <link rel="stylesheet" th:href="@{/webjars/air-datepicker/3.5.3/air-datepicker.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Edit Schedule Item</h2>
+        <form th:method="${'PATCH'}" th:action="@{/scheduleItems/{id}(id=${scheduleItemEditDto.id()})}" th:object="${scheduleItemEditDto}">
+            <div class="form-group">
+                <label class="form-label" for="orderItem">Order</label>
+                <select class="form-input" id="orderItem" th:field="*{orderItem}">
+                    <option th:each="orderItem : ${#numbers.sequence(1, 7)}"
+                            th:value="${orderItem}"
+                            th:text="${orderItem}">
+                    </option>
+                </select>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('orderItem')}"
+                     th:errors="*{orderItem}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="audience">Audience</label>
+                <input class="form-input" id="audience" type="text" th:field="*{audience}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('audience')}"
+                     th:errors="*{audience}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="activityType">Activity type</label>
+                <select class="form-input" id="activityType" th:field="*{activityType}">
+                    <option th:each="activityType : ${T(com.foxminded.foxstudent108237.university_cms.domain.models.ActivityType).values()}"
+                            th:value="${activityType}"
+                            th:text="${activityType}"/>
+                </select>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('activityType')}"
+                     th:errors="*{activityType}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="start">Start</label>
+                <input class="form-input" id="start" type="text" th:field="*{start}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('start')}"
+                     th:errors="*{start}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="finish">Finish</label>
+                <input class="form-input" id="finish" type="text" th:field="*{finish}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('finish')}"
+                     th:errors="*{finish}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="scheduleId">Schedule id</label>
+                <input class="form-input" id="scheduleId" type="number" th:field="*{scheduleId}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('scheduleId')}"
+                     th:errors="*{scheduleId}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="teacherId">Teacher id</label>
+                <input class="form-input" id="teacherId" type="number" th:field="*{teacherId}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('teacherId')}"
+                     th:errors="*{teacherId}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="disciplineId">Discipline id</label>
+                <input class="form-input" id="disciplineId" type="number" th:field="*{disciplineId}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('disciplineId')}"
+                     th:errors="*{disciplineId}"></div>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+            <div class="form-footer mt-3">
+                <a class="btn-outline" th:href="@{/scheduleItems/{id}(id=${scheduleItemEditDto.id()})}">← Back to Schedule Item details</a>
+            </div>
+        </form>
+    </div>
+</main>
+<script th:src="@{/webjars/air-datepicker/3.5.3/air-datepicker.js}"></script>
+<script th:src="@{/js/scheduleDateTimePicker.js}"></script>
+</body>
+</html>

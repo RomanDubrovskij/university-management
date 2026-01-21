@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${person.getUsername()}"></title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Person Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${person.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value" th:text="${person.getUsername()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Full Name</span>
+                <span class="info-value" th:text="${person.getFirstName() + ' ' + person.getLastName()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Age</span>
+                <span class="info-value" th:text="${person.getAge()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value" th:text="${person.getEmail()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Authorities</span>
+                <span class="info-value" th:text="${person.getAuthoritiesAsString()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <div sec:authorize="hasAuthority('ADMIN')" class="action-group">
+                <form th:if="${person.hasNoAuthority('ADMIN')}" th:method="patch"
+                      th:action="@{/people/{id}/assignAdmin(id=${person.getId()})}">
+                    <button type="submit" class="btn-primary">Assign Admin</button>
+                </form>
+                <form th:if="${person.hasAuthority('ADMIN')}" th:method="patch"
+                      th:action="@{/people/{id}/unassignAdmin(id=${person.getId()})}">
+                    <button type="submit" class="btn-outline">Unassign Admin</button>
+                </form>
+
+                <form th:if="${person.hasNoAuthority('STUFF')}" th:method="patch"
+                      th:action="@{/people/{id}/assignStuff(id=${person.getId()})}">
+                    <button type="submit" class="btn-primary">Assign Stuff</button>
+                </form>
+                <form th:if="${person.hasAuthority('STUFF')}" th:method="patch"
+                      th:action="@{/people/{id}/unassignStuff(id=${person.getId()})}">
+                    <button type="submit" class="btn-outline">Unassign Stuff</button>
+                </form>
+            </div>
+
+            <a th:if="${person.hasAuthority('STUDENT')}" class="btn-primary text-center"
+               th:href="@{/students/{id}(id=${person.getStudent().getId()})}">Show Student Profile</a>
+
+            <a th:if="${person.hasAuthority('TEACHER')}" class="btn-primary text-center"
+               th:href="@{/teachers/{id}(id=${person.getTeacher().getId()})}">Show Teacher Profile</a>
+
+            <a sec:authorize="hasAuthority('ADMIN')" class="btn-primary text-center"
+               th:href="@{/people/{id}/edit(id=${person.getId()})}">Edit Profile</a>
+
+            <form sec:authorize="hasAuthority('ADMIN')" th:method="delete"
+                  th:action="@{/people/{id}(id=${person.getId()})}">
+                <button type="submit" class="btn-danger">Delete Person</button>
+            </form>
+
+            <a class="btn-outline" th:href="@{/people}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

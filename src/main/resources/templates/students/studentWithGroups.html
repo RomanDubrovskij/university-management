@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Groups</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+    <link rel="stylesheet" th:href="@{/webjars/air-datepicker/3.5.3/air-datepicker.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<main>
+    <div class="list-container">
+        <header class="list-header">
+            <h1 class="list-title" th:text="'Groups for Student: ' + ${student.getPerson().getUsername()}"/>
+            <form th:action="@{{url}(url=${paginationContainer.getResetUrl()})}" method="get" id="filterForm"
+                  class="controls-section">
+                <div th:replace="~{fragments/sortInput :: sortInput(paginationContainer=${paginationContainer})}"></div>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="id">Id</label>
+                        <input class="form-input" id="id" type="number" th:field="${filter.id}" placeholder="Id"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="membershipRole">Membership role</label>
+                        <select class="form-input" id="membershipRole" th:field="${filter.membershipRole}">
+                            <option th:each="membershipRole : ${T(com.foxminded.foxstudent108237.university_cms.domain.models.MembershipRole).values()}"
+                                    th:value="${membershipRole}"
+                                    th:text="${membershipRole}"
+                                    th:selected="${membershipRole.equals(filter.membershipRole())}"/>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="dateTime">Enrollment date</label>
+                        <input class="form-input" id="dateTime" type="text" th:field="${filter.enrollmentDate}"
+                               placeholder="Enrollment date"/>
+                    </div>
+                </div>
+                <div th:replace="~{fragments/controlButtons :: controlButtons(paginationContainer=${paginationContainer})}"></div>
+            </form>
+        </header>
+        <div class="table-wrapper">
+            <div th:if="${memberships.isEmpty()}" class="no-data">
+                <p>No Groups associated with this Student</p>
+            </div>
+
+            <table th:unless="${memberships.isEmpty()}">
+                <thead>
+                <tr>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('id', 'Id', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('membershipRole', 'Membership role', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('enrollmentDate', 'Enrollment date', ${paginationContainer})}"></th>
+                    <th scope="col">Group name</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="membership : ${memberships}"
+                    th:onclick="|window.location.href='@{/memberships/{id}(id=${membership.getId()})}'|">
+                    <td th:text="${membership.getId()}"></td>
+                    <td th:text="${membership.getMembershipRole()}"></td>
+                    <td th:text="${membership.getEnrollmentDate()}"></td>
+                    <td th:text="${membership.getGroup().getFullName()}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/listFooter :: listFooter(paginationContainer=${paginationContainer}, size=${memberships.size()})}"></div>
+    </div>
+</main>
+<script th:src="@{/js/form-filter.js}"></script>
+<script th:src="@{/webjars/air-datepicker/3.5.3/air-datepicker.js}"></script>
+<script th:src="@{/js/scheduleDateTimePicker.js}"></script>
+</body>
+</html>

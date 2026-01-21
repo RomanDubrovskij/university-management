@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Course Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${course.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Year of study</span>
+                <span class="info-value" th:text="${course.getYearOfStudy()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Academic year</span>
+                <span class="info-value" th:text="${course.getAcademicYear()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/majors/{id}(id=${course.getMajor().getId()})}">
+                Show Major
+            </a>
+            <a class="btn-primary text-center" th:href="@{/courses/{id}/groups(id=${course.getId()})}">
+                Show Groups
+            </a>
+            <a class="btn-primary text-center" th:href="@{/courses/{id}/disciplines(id=${course.getId()})}">
+                Show Disciplines
+            </a>
+            <a sec:authorize="hasAuthority('ADMIN')" class="btn-primary text-center"
+               th:href="@{/courses/{id}/edit(id=${course.getId()})}">Edit Course</a>
+
+            <form sec:authorize="hasAuthority('ADMIN')" th:method="delete"
+                  th:action="@{/courses/{id}(id=${course.getId()})}">
+                <button type="submit" class="btn-danger">Delete Course</button>
+            </form>
+            <a class="btn-outline" th:href="@{/courses}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

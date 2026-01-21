@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Controls</title>
+</head>
+<body>
+<div class="controls-panel" th:fragment="controlButtons(paginationContainer)">
+  <button type="submit" class="btn-primary btn-sm">Show</button>
+  <a th:href="@{{url}(url=${paginationContainer.getResetUrl()})}" class="btn-outline btn-sm">Reset</a>
+  <a sec:authorize="hasAuthority('ADMIN')" th:href="@{{url}/new(url=${paginationContainer.getResetUrl()})}" class="btn-primary btn-sm">New</a>
+</div>
+</body>
+</html>

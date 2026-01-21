@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <title>Nav</title>
+</head>
+<body>
+<aside th:fragment="menu" class="sidebar">
+    <a href="/" class="sidebar-header">
+        University CMS
+    </a>
+
+    <div class="sidebar-auth">
+        <div sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}" class="nav-item-link">Sign in</a>
+            <a th:href="@{/auth/registration}" class="nav-item-link">Sign up</a>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+            <a th:href="@{/profile}" class="profile-link">
+                👤 <span sec:authentication="name"></span>
+            </a>
+            <form th:method="POST" th:action="@{/auth/logout}">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <nav class="nav-section">
+        <ul class="nav-list">
+            <li><a href="/" class="nav-item-link">Home</a></li>
+            <li><a href="/news" class="nav-item-link">News</a></li>
+            <li><a href="/something" class="nav-item-link">Something</a></li>
+        </ul>
+        <hr class="hr"/>
+    </nav>
+
+    <nav class="nav-section" sec:authorize="hasAnyAuthority('ADMIN', 'STUFF')">
+        <div class="nav-section-title">Administration</div>
+        <ul class="nav-list">
+            <li><a href="/people" class="nav-item-link">People</a></li>
+            <li><a href="/students" class="nav-item-link">Students</a></li>
+            <li><a href="/teachers" class="nav-item-link">Teachers</a></li>
+            <li><a href="/schedules" class="nav-item-link">Schedules</a></li>
+            <li><a href="/groups" class="nav-item-link">Groups</a></li>
+            <li><a href="/courses" class="nav-item-link">Courses</a></li>
+            <li><a href="/disciplines" class="nav-item-link">Disciplines</a></li>
+            <li><a href="/majors" class="nav-item-link">Majors</a></li>
+        </ul>
+        <hr class="hr"/>
+    </nav>
+
+    <nav class="nav-section" sec:authorize="hasAnyAuthority('STUDENT')">
+        <div class="nav-section-title">Student Panel</div>
+        <ul class="nav-list">
+            <li><a href="/student/groups" class="nav-item-link">My Group</a></li>
+        </ul>
+        <hr class="hr"/>
+    </nav>
+
+    <nav class="nav-section" sec:authorize="hasAnyAuthority('TEACHER')">
+        <div class="nav-section-title">Teacher Panel</div>
+        <ul class="nav-list">
+            <li><a href="/teacher/schedules" class="nav-item-link">Schedules</a></li>
+            <li><a href="/teacher/disciplines" class="nav-item-link">Disciplines</a></li>
+            <li><a href="/groups" class="nav-item-link">Groups</a></li>
+        </ul>
+        <hr class="hr"/>
+    </nav>
+</aside>
+</body>
+</html>

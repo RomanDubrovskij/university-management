@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Discipline</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Edit Discipline</h2>
+        <form th:method="${'PATCH'}" th:action="@{/disciplines/{id}(id=${disciplineDto.id()})}" th:object="${disciplineDto}">
+            <div class="form-group">
+                <label class="form-label" for="name">Name</label>
+                <input class="form-input" id="name" type="text" th:field="*{name}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('name')}"
+                     th:errors="*{name}"></div>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+            <div class="form-footer mt-3">
+                <a class="btn-outline" th:href="@{/disciplines/{id}(id=${disciplineDto.id()})}">← Back to Discipline details</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

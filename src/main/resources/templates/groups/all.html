@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Groups</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<main>
+    <div class="list-container">
+        <header class="list-header">
+            <h1 class="list-title">Groups List</h1>
+            <form th:action="@{{url}(url=${paginationContainer.getResetUrl()})}" method="get" id="filterForm" class="controls-section">
+                <div th:replace="~{fragments/sortInput :: sortInput(paginationContainer=${paginationContainer})}"></div>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="id">Id</label>
+                        <input class="form-input" id="id" type="number" th:field="${filter.id}" placeholder="Id"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="name">Name</label>
+                        <input class="form-input" id="name" type="text" th:field="${filter.name}"
+                               placeholder="Name"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="number">Number</label>
+                        <input class="form-input" id="number" type="number" th:field="${filter.number}"
+                               placeholder="Number"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="groupType">Group type</label>
+                        <select class="form-input" id="groupType" th:field="${filter.groupType}">
+                            <option th:each="groupType : ${T(com.foxminded.foxstudent108237.university_cms.domain.models.GroupType).values()}"
+                                    th:value="${groupType}"
+                                    th:text="${groupType}" th:selected="${groupType.equals(filter.groupType())}"/>
+                        </select>
+                    </div>
+                </div>
+                <div th:replace="~{fragments/controlButtons :: controlButtons(paginationContainer=${paginationContainer})}"></div>
+            </form>
+        </header>
+        <div class="table-wrapper">
+            <div th:if="${groups.isEmpty()}" class="no-data">
+                <p>Groups List Is Empty</p>
+            </div>
+
+            <table th:unless="${groups.isEmpty()}">
+                <thead>
+                <tr>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('id', 'Id', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('name', 'Name', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('number', 'Number', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('groupType', 'Group type', ${paginationContainer})}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="group : ${groups}"
+                    th:onclick="|window.location.href='@{/groups/{id}(id=${group.getId()})}'|">
+                    <td th:text="${group.getId()}"></td>
+                    <td th:text="${group.getName()}"></td>
+                    <td th:text="${group.getNumber()}"></td>
+                    <td th:text="${group.getGroupType()}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/listFooter :: listFooter(paginationContainer=${paginationContainer}, size=${groups.size()})}"></div>
+    </div>
+</main>
+<script th:src="@{/js/form-filter.js}"></script>
+</body>
+</html>

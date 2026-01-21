@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Membership</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Edit Membership</h2>
+        <form th:method="${'PATCH'}" th:action="@{/memberships/{id}(id=${membershipEditDto.id()})}"
+              th:object="${membershipEditDto}">
+            <div class="form-group">
+                <label class="form-label" for="membershipRole">Membership role</label>
+                <select class="form-input" id="membershipRole" th:field="*{membershipRole}">
+                    <option th:each="membershipRole : ${T(com.foxminded.foxstudent108237.university_cms.domain.models.MembershipRole).values()}"
+                            th:value="${membershipRole}"
+                            th:text="${membershipRole}"/>
+                </select>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('membershipRole')}"
+                     th:errors="*{membershipRole}"></div>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+            <div class="form-footer mt-3">
+                <a class="btn-outline" th:href="@{/memberships/{id}(id=${membershipEditDto.id()})}">← Back to Membership
+                    details</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

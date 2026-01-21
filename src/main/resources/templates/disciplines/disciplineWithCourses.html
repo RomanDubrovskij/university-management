@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Discipline Courses</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<main>
+    <div class="list-container">
+        <header class="list-header">
+            <h1 class="list-title" th:text="'Courses for Discpline: ' + ${discipline.getId()}"/>
+            <form th:action="@{{url}(url=${paginationContainer.getResetUrl()})}" method="get" id="filterForm"
+                  class="controls-section">
+                <div th:replace="~{fragments/sortInput :: sortInput(paginationContainer=${paginationContainer})}"></div>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="id">Id</label>
+                        <input class="form-input" id="id" type="number" th:field="${filter.id}" placeholder="Id"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="yearOfStudy">Year of study</label>
+                        <input class="form-input" id="yearOfStudy" type="number" th:field="${filter.yearOfStudy}"
+                               placeholder="Year of study"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="academicYear">Academic year:</label>
+                        <input class="form-input" id="academicYear" type="number" th:field="${filter.academicYear}"
+                               placeholder="Academic year"/>
+                    </div>
+                </div>
+                <div th:replace="~{fragments/controlButtons :: controlButtons(paginationContainer=${paginationContainer})}"></div>
+            </form>
+        </header>
+        <div class="table-wrapper">
+            <div th:if="${courses.isEmpty()}" class="no-data">
+                <p>No Courses associated with this Discipline</p>
+            </div>
+
+            <table th:unless="${courses.isEmpty()}">
+                <thead>
+                <tr>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('id', 'Id', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('yearOfStudy', 'Year of study', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('academicYear', 'Academic Year', ${paginationContainer})}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="course : ${courses}"
+                    th:onclick="|window.location.href='@{/courses/{id}(id=${course.getId()})}'|">
+                    <td th:text="${course.getId()}"></td>
+                    <td th:text="${course.getYearOfStudy()}"></td>
+                    <td th:text="${course.getAcademicYear()}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/listFooter :: listFooter(paginationContainer=${paginationContainer}, size=${courses.size()})}"></div>
+    </div>
+</main>
+<script th:src="@{/js/form-filter.js}"></script>
+</body>
+</html>

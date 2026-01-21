@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Group Schedules</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+    <link rel="stylesheet" th:href="@{/webjars/air-datepicker/3.5.3/air-datepicker.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<main>
+    <div class="list-container">
+        <header class="list-header">
+            <h1 class="list-title" th:text="'Schedules for Group: ' + ${group.getId()}"/>
+            <form th:action="@{{url}(url=${paginationContainer.getResetUrl()})}" method="get" id="filterForm" class="controls-section">
+                <div th:replace="~{fragments/sortInput :: sortInput(paginationContainer=${paginationContainer})}"></div>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="id">Id</label>
+                        <input class="form-input" id="id" type="number" th:field="${filter.id}" placeholder="Id"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="date">Date</label>
+                        <input class="form-input" id="date" type="text" th:field="${filter.date}"
+                               placeholder="Date"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="startDate">Start</label>
+                        <input class="form-input" id="startDate" type="text" th:field="${filter.start}"
+                               placeholder="Start"/>
+                    </div>
+                    <div class="filter-group">
+                        <label for="finishDate">Finish</label>
+                        <input class="form-input" id="finishDate" type="text" th:field="${filter.finish}"
+                               placeholder="Finish"/>
+                    </div>
+                </div>
+                <div th:replace="~{fragments/controlButtons :: controlButtons(paginationContainer=${paginationContainer})}"></div>
+            </form>
+        </header>
+        <div class="table-wrapper">
+            <div th:if="${schedules.isEmpty()}" class="no-data">
+                <p>No Schedules associated with this Group</p>
+            </div>
+
+            <table th:unless="${schedules.isEmpty()}">
+                <thead>
+                <tr>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('id', 'Id', ${paginationContainer})}"></th>
+                    <th th:replace="~{fragments/tableHeaders :: sortable('date', 'Date', ${paginationContainer})}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="schedule : ${schedules}"
+                    th:onclick="|window.location.href='@{/schedules/{id}(id=${schedule.getId()})}'|">
+                    <td th:text="${schedule.getId()}"></td>
+                    <td th:text="${schedule.getDate()}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/listFooter :: listFooter(paginationContainer=${paginationContainer}, size=${schedules.size()})}"></div>
+    </div>
+</main>
+<script th:src="@{/js/form-filter.js}"></script>
+<script th:src="@{/webjars/air-datepicker/3.5.3/air-datepicker.js}"></script>
+<script th:src="@{/js/scheduleDateTimePicker.js}"></script>
+</body>
+</html>

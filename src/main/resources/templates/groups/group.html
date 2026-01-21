@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Group Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Group Details</h2>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-label">Id</span>
+                <span class="info-value" th:text="${group.getId()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Name</span>
+                <span class="info-value" th:text="${group.getName()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Number</span>
+                <span class="info-value" th:text="${group.getNumber()}"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Group type</span>
+                <span class="info-value" th:text="${group.getGroupType()}"></span>
+            </div>
+        </div>
+        <hr class="hr">
+        <div class="action-group">
+            <a class="btn-primary text-center" th:href="@{/courses/{id}(id=${group.getCourse().getId()})}">
+                Show Course
+            </a>
+            <a class="btn-primary text-center" th:href="@{/groups/{id}/students(id=${group.getId()})}">
+                Show Students
+            </a>
+            <a class="btn-primary text-center" th:href="@{/groups/{id}/schedules(id=${group.getId()})}">
+                Show Schedules
+            </a>
+            <a sec:authorize="hasAuthority('ADMIN')" class="btn-primary text-center"
+               th:href="@{/groups/{id}/edit(id=${group.getId()})}">Edit Group</a>
+
+            <form sec:authorize="hasAuthority('ADMIN')" th:method="delete"
+                  th:action="@{/groups/{id}(id=${group.getId()})}">
+                <button type="submit" class="btn-danger">Delete Group</button>
+            </form>
+            <a class="btn-outline" th:href="@{/groups}">Back to List</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Course</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/java.ico}">
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2 class="card-title">Edit Course</h2>
+        <form th:method="${'PATCH'}" th:action="@{/courses/{id}(id=${courseEditDto.id()})}" th:object="${courseEditDto}">
+            <div class="form-group">
+                <label class="form-label" for="yearOfStudy">Year of study</label>
+                <input class="form-input" id="yearOfStudy" type="number" th:field="*{yearOfStudy}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('yearOfStudy')}"
+                     th:errors="*{yearOfStudy}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="academicYear">Academic year</label>
+                <input class="form-input" id="academicYear" type="number" th:field="*{academicYear}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('academicYear')}"
+                     th:errors="*{academicYear}"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="majorName">Major name</label>
+                <input class="form-input" id="majorName" type="text" th:field="*{majorName}" required>
+                <div class="error-box mt-3" th:if="${#fields.hasErrors('majorName')}" th:errors="*{majorName}"></div>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+            <div class="form-footer mt-3">
+                <a class="btn-outline" th:href="@{/courses/{id}(id=${courseEditDto.id()})}">← Back to Course details</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
